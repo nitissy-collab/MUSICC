@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be Mine, Yogi? 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.yes-btn { background: #e91e63; color: white; }
+.no-btn { background: #ffc1e3; }
+
+#musicBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #e91e63;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="bg-music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 👉 Tap button -->
+<button onclick="startMusic()" id="musicBtn">
+💖 Tap for Music
+</button>
+
+<div class="container">
+    <h1>Hey Yogi 💕</h1>
+
+    <p>
+        Hii ek question hai 😄<br>
+        Do bhai the… ek ka naam tha "Hate You"<br>
+        aur dusre ka "I Love You"<br><br>
+        Agar "Hate You" mar gaya… to kaun bacha? 💖
+    </p>
+
+    <div id="buttons">
+        <button class="yes-btn" onclick="celebrate()">I Love You 😍</button>
+        <button class="no-btn" onclick="runAway(this)">Dost banake rahte h 😅</button>
+    </div>
+
+    <div id="celebration" style="display:none;">
+        <h2>Yay 💖</h2>
+        <p>I Love You too 🥰</p>
+
+        <a href="https://wa.me/?text=I said YES 💕 Check this 👉 https://gssss656.github.io/yogi-proposal/" target="_blank">
+            Share on WhatsApp 💚
+        </a>
+    </div>
+</div>
+
+<script>
+const music = document.getElementById("bg-music");
+
+// ✅ Manual button
+function startMusic() {
+    music.play();
+    document.getElementById("musicBtn").style.display = "none";
+}
+
+// ✅ Auto start on first click anywhere
+document.body.addEventListener("click", function () {
+    music.play();
+}, { once: true });
+
+// ✅ YES button
+function celebrate() {
+    document.getElementById("buttons").style.display = "none";
+    document.getElementById("celebration").style.display = "block";
+    music.play();
+}
+
+// ✅ NO button animation
+function runAway(btn) {
+    btn.innerHTML = "Soch lo 😜";
+    btn.style.transform = "translateX(30px)";
+
+    setTimeout(() => {
+        btn.innerHTML = "Phir se try karo 😏";
+        btn.style.transform = "translateX(0)";
+    }, 1000);
+}
+</script>
+
+</body>
+</html>
